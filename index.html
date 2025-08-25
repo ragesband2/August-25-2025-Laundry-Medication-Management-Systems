@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry & Medication Management Links</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        a {
+            color: #007BFF;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        a:hover {
+            color: #0056b3;
+            text-decoration: underline;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            margin-left: 10px;
+        }
+        
+        .loading { background: #ffeb3b; color: #333; }
+        .speaking { background: #2196F3; color: white; }
+        .completed { background: #4CAF50; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Laundry & Medication Management Systems</h1>
+        
+        <table id="linkTable">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Link</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Table will be populated by JavaScript -->
+            </tbody>
+        </table>
+        
+        <div id="voiceStatus" style="margin-top: 20px; text-align: center;"></div>
+    </div>
+
+    <script>
+        // Link data with descriptions
+        const links = [
+            { url: "https://ragesband2.github.io/August-25-2025-Laundry-Management-System/", desc: "Laundry Management System" },
+            { url: "https://ragesband2.github.io/August-25-2025-10-Logical-Labada-Per-Day-Budget-Era/", desc: "10 Logical Labada Per Day Budget Era" },
+            { url: "https://ragesband2.github.io/August-25-2025-Logical-Laundry-Schedule-Budget-Era-With-Levothyroxine/", desc: "Logical Laundry Schedule With Levothyroxine" },
+            { url: "https://ragesband2.github.io/August-25-2025-10-Logical-Labada-Per-Day-Budget-Era-With-Levothyroxine/", desc: "10 Logical Labada Per Day With Levothyroxine" },
+            { url: "https://ragesband2.github.io/August-25-2025-10-Logical-Labada-Per-Day-Budget-Era-With-Levothyroxine-2/", desc: "10 Logical Labada Per Day With Levothyroxine Part 2" },
+            { url: "https://ragesband2.github.io/August-25-2025-10-Logical-Labada-Per-Day-Budget-Era-With-Levothyroxine-3/", desc: "10 Logical Labada Per Day With Levothyroxine Part 3" },
+            { url: "https://ragesband2.github.io/August-25-2025-The-10-Commandments-of-Levothyroxine/", desc: "The 10 Commandments of Levothyroxine" },
+            { url: "https://ragesband2.github.io/August-25-2025-Levothyroxine-Commandments/", desc: "Levothyroxine Commandments" },
+            { url: "https://ragesband2.github.io/August-25-2025-10-Commandments-of-Polygamy/", desc: "10 Commandments of Polygamy" },
+            { url: "https://ragesband2.github.io/August-25-2025-10-Commandments-of-Polygamy---Daily-Challenge/", desc: "Polygamy Daily Challenge" },
+            { url: "https://ragesband2.github.io/August-25-2025-10-Commandments-of-Logical-Laundry-Budget-Era/", desc: "10 Commandments of Logical Laundry Budget" },
+            { url: "https://ragesband2.github.io/August-25-2025-10-Commandments-of-Logical-Laundry-Budget-Era-2/", desc: "10 Commandments of Logical Laundry Budget Part 2" },
+            { url: "https://ragesband2.github.io/August-25-2025-Laundry-Storage-Calendar/", desc: "Laundry Storage Calendar" },
+            { url: "https://ragesband2.github.io/August-25-2025-Levothyroxine-Daily-Pill-Tracker/", desc: "Levothyroxine Daily Pill Tracker" },
+            { url: "https://ragesband2.github.io/August-25-2025-Polygamy-Calendar-Era/", desc: "Polygamy Calendar Era" },
+            { url: "https://ragesband2.github.io/August-25-2025-Move-On-For-Ex-Calendar/", desc: "Move On Ex Calendar" },
+            { url: "https://ragesband2.github.io/August-25-2025-Move-On-Ex-Calendar-2/", desc: "Move On Ex Calendar Part 2" },
+            { url: "https://ragesband2.github.io/August-25-2025-Polygamy-Calendar-Era-2/", desc: "Polygamy Calendar Era Part 2" },
+            { url: "https://ragesband2.github.io/August-25-2025-Move-On-Ex-Era-Calendar-3/", desc: "Move On Ex Era Calendar Part 3" },
+            { url: "https://ragesband2.github.io/August-25-2025-Laundry-Storage-Calendar-2/", desc: "Laundry Storage Calendar Part 2" },
+            { url: "https://ragesband2.github.io/August-25-2025-Laundry-Storage-Calendar-Execution-Tagalog/", desc: "Laundry Storage Calendar Tagalog" },
+            { url: "https://ragesband2.github.io/August-25-2025-Levothyroxine-Daily-Tracker/", desc: "Levothyroxine Daily Tracker" },
+            { url: "https://ragesband2.github.io/August-25-2025-Kalendar-ng-Pag-inom-ng-Levothyroxine/", desc: "Levothyroxine Intake Calendar" },
+            { url: "https://ragesband2.github.io/August-25-2025-Polygamy-Calendar-Era-English/", desc: "Polygamy Calendar English Version" },
+            { url: "https://ragesband2.github.io/August-25-2025-Polygamy-Calendar-Era-Tagalog/", desc: "Polygamy Calendar Tagalog Version" }
+        ];
+
+        // Function to populate the table
+        function populateTable() {
+            const tbody = document.querySelector('#linkTable tbody');
+            
+            links.forEach(link => {
+                const row = document.createElement('tr');
+                
+                const descCell = document.createElement('td');
+                descCell.textContent = link.desc;
+                
+                const linkCell = document.createElement('td');
+                const anchor = document.createElement('a');
+                anchor.href = link.url;
+                anchor.textContent = link.url;
+                anchor.onclick = (e) => {
+                    e.preventDefault();
+                    speakAndOpen(link.desc, link.url);
+                };
+                
+                linkCell.appendChild(anchor);
+                row.appendChild(descCell);
+                row.appendChild(linkCell);
+                tbody.appendChild(row);
+            });
+        }
+
+        // Function to speak and open link
+        function speakAndOpen(description, url) {
+            const statusDiv = document.getElementById('voiceStatus');
+            statusDiv.innerHTML = '<span class="status loading">Preparing voice...</span>';
+            
+            // Check if speech synthesis is supported
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(`Opening ${description}`);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                
+                utterance.onstart = () => {
+                    statusDiv.innerHTML = '<span class="status speaking">Speaking...</span>';
+                };
+                
+                utterance.onend = () => {
+                    statusDiv.innerHTML = '<span class="status completed">Opening link...</span>';
+                    setTimeout(() => {
+                        window.open(url, '_blank');
+                    }, 500);
+                };
+                
+                speechSynthesis.speak(utterance);
+            } else {
+                statusDiv.innerHTML = '<span class="status">Voice not supported, opening directly...</span>';
+                setTimeout(() => {
+                    window.open(url, '_blank');
+                }, 1000);
+            }
+        }
+
+        // Initialize table on load
+        document.addEventListener('DOMContentLoaded', populateTable);
+    </script>
+</body>
+</html>
